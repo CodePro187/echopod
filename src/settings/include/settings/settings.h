@@ -82,12 +82,14 @@ typedef enum SettingOption {
     OPTION_THEME,
     OPTION_LYRICS,
     OPTION_FOLDER_VIEW,
-    OPTION_RETIRED_INTERNAL_STORAGE,
+    OPTION_HOME_MENU,
     OPTION_STATUS_BAR,
     OPTION_POWER_ON,
     OPTION_NOW_PLAYING_FACE,
     OPTION_REPLAY_GAIN,
     OPTION_PLAY_MODE_ICONS,
+    OPTION_MUSIC_MENU,
+    OPTION_MUSIC_MENU_EXTRA,
     SETTINGS_OPTION_COUNT
 } SettingOption;
 
@@ -219,7 +221,7 @@ enum {
     SCREEN_TIMEOUT_OPTION_COUNT = 7,
     SLEEP_TIMER_OPTION_COUNT = 7,
     AUTO_OFF_OPTION_COUNT = 4,
-    SETTINGS_FILE_SIZE = 48,
+    SETTINGS_FILE_SIZE = 50,
     SETTINGS_V8_FILE_SIZE = 32
 };
 
@@ -248,7 +250,7 @@ uint32_t settings_sleep_option_minutes(int option);
 uint32_t settings_screen_timeout_ms(const Settings *settings);
 uint32_t settings_auto_off_option_minutes(int option);
 uint32_t settings_auto_off_ms(const Settings *settings);
-uint8_t settings_option_count(SettingOption option);
+uint16_t settings_option_count(SettingOption option);
 uint32_t settings_animation_ms(const uint8_t *options, uint32_t normal_ms);
 void settings_encode(const Settings *settings, uint8_t *bytes);
 bool settings_decode(const uint8_t *bytes, uint32_t length, Settings *settings);
